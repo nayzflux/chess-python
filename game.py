@@ -5,8 +5,6 @@ from pawn_type import PawnType
 
 
 def play_round(board, player, opponent, round_count):
-
-
     player.look_if_king_in_checkmate_or_stalemate()
     display_board(board, player.king_attacked_moves)
     if player.king_in_checkmate:
@@ -17,7 +15,6 @@ def play_round(board, player, opponent, round_count):
         print(f"It's a draw ! {player.color.value} has no move!")
         success = True
     else:
-
         if player.color == Color.BLANC:
             display_points(player, opponent)
             print("Au tour de Blanc:")
@@ -380,5 +377,8 @@ def get_all_annotated_moves(board, color):
     # Convert moves into chess notation
     chr_cte = {0: "a", 1: "b", 2: "c", 3: "d", 4: "e", 5: "f", 6: "g", 7: "h"}
     num_cte = {0: "8", 1: "7", 2: "6", 3: "5", 4: "4", 5: "3", 6: "2", 7: "1"}
-    notated_moves = [f"{chr_cte[i[1]]}{num_cte[i[0]]}-{chr_cte[j[1]]}{num_cte[j[0]]}" for i, j in valid_moves]
+    notated_moves = [
+        f"{chr_cte[i[1]]}{num_cte[i[0]]}-{chr_cte[j[1]]}{num_cte[j[0]]}"
+        for i, j in valid_moves
+    ]
     return notated_moves
