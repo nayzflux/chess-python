@@ -12,6 +12,9 @@ class Pawn:
     def get_type(self):
         return self.pawn_type
 
+    def set_type(self, pawn_type: PawnType):
+        self.pawn_type = pawn_type
+
     def get_color(self):
         return self.color
 
