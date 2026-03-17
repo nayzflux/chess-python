@@ -67,7 +67,7 @@ class Player:
         #Start the simulation with the corresponding piece
         simulation_ok = self.test_play(move)
         if not simulation_ok:
-            print("Something went wrong whnn you played you move")
+            print("Something went wrong when you played you move")
             return False
         self.king_attacked_squares = game.King_attacked_moves(self.simulation_board, self.color)
         self.king_available_moves = game.King_available_moves(self.simulation_board, self.color, self.king_attacked_squares)
@@ -104,6 +104,7 @@ class Player:
         start_row = board_square[move[1]]
         end_col = board_square[move[3]]
         end_row = board_square[move[4]]
+        print(start_col, start_row, end_row, end_col)
 
         start_pawn = self.simulation_board[start_row][start_col]
         end_pawn = self.simulation_board[end_row][end_col]
@@ -125,7 +126,7 @@ class Player:
         if not game.is_movement_allowed(
             self.simulation_board, mov, start_pawn, position=(start_row, start_col)
         ):
-            # print("Move not allowed for this piece")
+            print("Move not allowed for this piece ------------------")
             return False
 
         if start_pawn.get_type() == PawnType.PION:
@@ -146,10 +147,11 @@ class Player:
 
             # Diagonal pawn moves are captures, including en passant on an empty destination square.
             elif abs(mov[0]) == 1 and mov[1] == direction:
+
                 if end_pawn is None:
                     candidate = self.simulation_board[start_row][end_col]
                     # En passant is only allowed against the pawn that just advanced two squares.
-                    if candidate is None or candidate != self.en_passant_target:
+                    if candidate is None:
                         print("En passant not allowed")
                         return False
                     if (
@@ -224,7 +226,6 @@ class Player:
                     return False
 
         # print("Valid chess move")
-
         # Take opponent piece if there is one
         if is_en_passant:
             print("En passant")

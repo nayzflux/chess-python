@@ -43,9 +43,9 @@ sequence_board = [
 ]
 
 sequence_board_2 = [
-    [None, None, None, None, None, None, None, None],
-    [None, None, None, Pawn(PawnType.PION, Color.NOIR), Pawn(PawnType.PION, Color.NOIR), Pawn(PawnType.PION, Color.NOIR), None, None],
     [None, None, None, Pawn(PawnType.ROI, Color.NOIR), None, None, None, None],
+    [None, None, None, Pawn(PawnType.PION, Color.NOIR), Pawn(PawnType.PION, Color.NOIR), Pawn(PawnType.PION, Color.NOIR), None, None],
+    [None, None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None, None],
     [None, None, None, None, Pawn(PawnType.PION, Color.BLANC), Pawn(PawnType.PION, Color.BLANC), None, None],
     [None, None, None, None, None, None, None, None],
