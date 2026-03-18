@@ -79,7 +79,7 @@ sequence_board = [
 ]
 
 sequence_board_2 = [
-    [None, None, None, None, None, None, None, None],
+    [None, None, None, Pawn(PawnType.ROI, Color.NOIR), None, None, None, None],
     [
         None,
         None,
@@ -90,7 +90,7 @@ sequence_board_2 = [
         None,
         None,
     ],
-    [None, None, None, Pawn(PawnType.ROI, Color.NOIR), None, None, None, None],
+    [None, None, None, None, None, None, None, None],
     [None, None, None, None, None, None, None, None],
     [
         None,
