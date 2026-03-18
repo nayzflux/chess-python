@@ -57,6 +57,8 @@ class Player:
         self.taken_pieces = []
         self.points = 0
         self.simulation_board = []
+        self.simulation_points = 0
+        self.simulation_taken_pieces = []
         self.king_available_moves = []
         self.king_attacked_moves = []
 
@@ -170,6 +172,9 @@ class Player:
                 for j in range(len(self.board[i])):
                     self.board[i][j] = self.simulation_board[i][j]
 
+            self.points = self.simulation_points
+            self.taken_pieces = self.simulation_taken_pieces.copy()
+
             # print(self.board)
             return True
 
@@ -179,6 +184,8 @@ class Player:
 
     def test_play(self, move: str, promotion_choice: PawnType | None = None):
         self.simulation_board = copy.deepcopy(self.board)
+        self.simulation_points = self.points
+        self.simulation_taken_pieces = self.taken_pieces.copy()
         pattern = r"[a-hA-H][1-8]-[a-hA-H][1-8]"
         move = move.strip()
 
@@ -236,7 +243,6 @@ class Player:
 
             # Diagonal pawn moves are captures, including en passant on an empty destination square.
             elif abs(mov[0]) == 1 and mov[1] == direction:
-
                 if end_pawn is None:
                     candidate = self.simulation_board[start_row][end_col]
                     # En passant is only allowed against the pawn that just advanced two squares.
@@ -367,10 +373,10 @@ class Player:
 
     def take(self, taken_piece: Pawn):
         # Add points for taken piece
-        self.points += taken_piece.get_points()
+        self.simulation_points += taken_piece.get_points()
 
         # Add taken piece to the list of taken pieces
-        self.taken_pieces.append(taken_piece)
+        self.simulation_taken_pieces.append(taken_piece)
 
         # Remove taken piece from board
         for row in self.simulation_board:

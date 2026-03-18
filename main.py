@@ -291,8 +291,8 @@ def init_board():
 
 
 if __name__ == "__main__":
-    # board = init_board()
-    board = test_promote_board
+    board = init_board()
+    # board = test_promote_board
 
     player_white = Player(board, Color.BLANC)
     player_black = Player(board, Color.NOIR)
