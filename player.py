@@ -119,7 +119,7 @@ class Player:
 
         if self.king_in_check:
             print(
-                "Your king is in check, you must play a move that gets your king out of check"
+                "\nYour king is in check, you must play a move that gets your king out of check\n"
             )
 
         promotion_choice = None
@@ -397,6 +397,7 @@ class Player:
     def get_checks_blocking_moves(self, board, color):
         blocking_moves = []
         annotated_moves = game.get_all_annotated_moves(board, color)
+        
         for move in annotated_moves:
             promotion_choices = self.get_promotion_choices_for_move(move)
 
