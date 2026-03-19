@@ -241,13 +241,15 @@ def every_piece_move(board, color):
                 and piece.get_type() == PawnType.PION
             ):
                 direction = 1 if piece.get_color() == Color.NOIR else -1
-                for move in [(1, direction), (-1, direction)]:
+                for move in [(1, direction), (-1, direction), (0, direction), (0, direction * 2)]:
                     new_row = row + move[1]
                     new_col = col + move[0]
 
                     if 0 <= new_row < 8 and 0 <= new_col < 8:
                         if (new_row, new_col) not in attacked_moves:
                             attacked_moves.append(((row, col), (new_row, new_col)))
+
+
     return attacked_moves
 
 
