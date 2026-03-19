@@ -5,6 +5,7 @@ from pawn_type import PawnType
 
 
 def play_round(board, player, opponent, round_count):
+    move = ""
     player.look_if_king_in_checkmate_or_stalemate()
     display_board(board, player.king_attacked_moves)
     if player.king_in_checkmate:
@@ -19,12 +20,17 @@ def play_round(board, player, opponent, round_count):
             display_points(opponent, player)
             print("Au tour de Noir:")
         print("---------------------------------")
-        move = input("Entrez votre coup (ex: d4-e5): ")
+        try:
+            move = input("Entrez votre coup (ex: d4-e5): ")
+        except KeyboardInterrupt:
+            return "exit"
         success = player.play(move)
 
     if not success:
-        play_round(board, player, opponent, round_count)
-
+        try:
+            play_round(board, player, opponent, round_count)
+        except KeyboardInterrupt:
+            return "exit"
 
 def is_movement_allowed(board, mov, pawn: Pawn, position):
     type = pawn.get_type()

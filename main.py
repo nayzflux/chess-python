@@ -314,8 +314,11 @@ if __name__ == "__main__":
             print("==================================")
             break
 
-        play_round(board, current_player, opponent, round_count)
-
+        status = play_round(board, current_player, opponent, round_count)
+        if status == "exit":
+            print("\n\nYou ended the game !!!")
+            run = False
+            break
         if current_player.king_in_checkmate:
             print(f"Checkmate! {opponent.color.value} wins!")
             run = False
