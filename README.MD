@@ -1,3 +1,4 @@
+![Game](images/cover.png)
 # We are building a player vs player chess game 
 The first version will be a chess game in the terminal between two players
 
@@ -13,6 +14,8 @@ The first version will be a chess game in the terminal between two players
 - Stalemate if no move available --> (Done)
 - Stalemate if 3 repetition --> (Done)
 - refactor the code --> (In progress)
-- Pawn promotion
+- Pawn promotion --> (Done)
 - We will see if we'll add the 50 moves rule
 - Build UI using tkinter
+- Play against the computer
+
