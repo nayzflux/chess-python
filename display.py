@@ -2,6 +2,7 @@ from color import Color
 from pawn import Pawn
 from pawn_type import PawnType
 
+
 def piece_to_emoji(pawn: Pawn):
     if pawn is None:
         return " "
@@ -35,7 +36,9 @@ def piece_to_emoji(pawn: Pawn):
 
 def display_board(board, attacks = []) -> str:
 	files = "ABCDEFGH"
-
+	# Change this variable to True to display opponent attacking moves
+	display_opponent_attacking = False
+	
 	def header_or_footer() -> str:
 		return "    " + " ".join(f" {f} " for f in files)
 
@@ -50,7 +53,7 @@ def display_board(board, attacks = []) -> str:
 			piece = board[row][col]
 			cell = piece_to_emoji(piece)
 			if (row, col) in attacks:
-				cell = f"\033[41m{cell}\033[0m"
+				cell = f"\033[41m{cell}\033[0m" if display_opponent_attacking else cell
 			cells.append(cell)
 		lines.append(f" {rank}  | " + " | ".join(cells) + " |")
 	lines.append(sep)

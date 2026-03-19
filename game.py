@@ -5,14 +5,12 @@ from pawn_type import PawnType
 
 
 def play_round(board, player, opponent, round_count):
+    move = ""
     player.look_if_king_in_checkmate_or_stalemate()
     display_board(board, player.king_attacked_moves)
     if player.king_in_checkmate:
-        print(player.color)
-        print(f"Checkmate! {opponent.color.value} wins!")
         success = True
     elif player.in_stalemate:
-        print(f"It's a draw ! {player.color.value} has no move!")
         success = True
     else:
         if player.color == Color.BLANC:
@@ -22,12 +20,17 @@ def play_round(board, player, opponent, round_count):
             display_points(opponent, player)
             print("Au tour de Noir:")
         print("---------------------------------")
-        move = input("Entrez votre coup (ex: d4-e5): ")
+        try:
+            move = input("Entrez votre coup (ex: d4-e5): ")
+        except KeyboardInterrupt:
+            return "exit"
         success = player.play(move)
 
     if not success:
-        play_round(board, player, opponent, round_count)
-
+        try:
+            play_round(board, player, opponent, round_count)
+        except KeyboardInterrupt:
+            return "exit"
 
 def is_movement_allowed(board, mov, pawn: Pawn, position):
     type = pawn.get_type()
@@ -68,7 +71,6 @@ def is_movement_allowed(board, mov, pawn: Pawn, position):
                 and abs(mov[1]) <= abs(allowed_mov[1])
                 and (abs(mov[0]) == 0 or abs(mov[1]) == 0 or abs(mov[0]) == abs(mov[1]))
             ):
-                # print(mov)
                 if is_path_clear(board, mov, position, pawn):
                     return True
         return False
@@ -78,7 +80,6 @@ def is_movement_allowed(board, mov, pawn: Pawn, position):
             if abs(mov[0]) <= abs(allowed_mov[0]) and abs(mov[1]) <= abs(
                 allowed_mov[1]
             ):
-                # print(mov)
                 if is_path_clear(board, mov, position, pawn):
                     return True
         return False
@@ -90,7 +91,6 @@ def is_movement_allowed(board, mov, pawn: Pawn, position):
                 and abs(mov[1]) <= abs(allowed_mov[1])
                 and abs(mov[0]) == abs(mov[1])
             ):
-                print(mov)
                 if is_path_clear(board, mov, position, pawn):
                     return True
         return False

@@ -16,31 +16,10 @@ PROMOTION_CHOICES = {
 # We define this dictionnary to convert the board coordinates from (0,0) to a8 for example
 board_square = {
     # rows
-    "a": 0,
-    "b": 1,
-    "c": 2,
-    "d": 3,
-    "e": 4,
-    "f": 5,
-    "g": 6,
-    "h": 7,
-    "A": 0,
-    "B": 1,
-    "C": 2,
-    "D": 3,
-    "E": 4,
-    "F": 5,
-    "G": 6,
-    "H": 7,
+    "a": 0,"b": 1,"c": 2,"d": 3,"e": 4,"f": 5,"g": 6,"h": 7,
+    "A": 0,"B": 1,"C": 2,"D": 3,"E": 4,"F": 5,"G": 6,"H": 7,
     # lines
-    "1": 7,
-    "2": 6,
-    "3": 5,
-    "4": 4,
-    "5": 3,
-    "6": 2,
-    "7": 1,
-    "8": 0,
+    "1": 7,"2": 6,"3": 5,"4": 4,"5": 3,"6": 2,"7": 1,"8": 0,
 }
 
 
@@ -58,6 +37,7 @@ class Player:
         self.points = 0
         self.simulation_board = []
         self.simulation_points = 0
+        self.simulation_message = ""
         self.simulation_taken_pieces = []
         self.king_available_moves = []
         self.king_attacked_moves = []
@@ -126,7 +106,6 @@ class Player:
             # print("All legal moves:", blocking_moves)
             if blocking_moves == []:
                 print("You are in checkmate")
-
                 self.king_in_checkmate = True
                 return True
         elif not king_in_check_before_play:
@@ -152,7 +131,7 @@ class Player:
         # Start the simulation with the corresponding piece
         simulation_ok = self.test_play(move, promotion_choice)
         if not simulation_ok:
-            print("Something went wrong when you played you move")
+            print(self.simulation_message)
             return False
         self.king_attacked_squares = game.King_attacked_moves(
             self.simulation_board, self.color
@@ -190,7 +169,7 @@ class Player:
         move = move.strip()
 
         if not re.fullmatch(pattern, move):
-            print("Invalid format, please use the format 'a2-a3' or 'A2-A3'")
+            self.simulation_message = "Invalid format, please use the format 'a2-a3' or 'A2-A3'"
             return False
 
         # print("Valid move format")
@@ -200,7 +179,6 @@ class Player:
         start_row = board_square[move[1]]
         end_col = board_square[move[3]]
         end_row = board_square[move[4]]
-        print(start_col, start_row, end_row, end_col)
 
         start_pawn = self.simulation_board[start_row][start_col]
         end_pawn = self.simulation_board[end_row][end_col]
@@ -211,7 +189,7 @@ class Player:
 
         # Check if the piece belongs to the player
         if isinstance(start_pawn, Pawn) and start_pawn.get_color() != self.color:
-            print("This is not your piece, you can only play your pieces")
+            self.simulation_message = "This is not your piece, you can only play your pieces"
             return False
 
         mov = (end_col - start_col, end_row - start_row)
@@ -222,7 +200,7 @@ class Player:
         if not game.is_movement_allowed(
             self.simulation_board, mov, start_pawn, position=(start_row, start_col)
         ):
-            print("Move not allowed for this piece ------------------")
+            self.simulation_message = "This is not a valid move"
             return False
 
         if start_pawn.get_type() == PawnType.PION:
@@ -231,14 +209,15 @@ class Player:
             # Forward pawn moves must land on empty squares.
             if mov[0] == 0:
                 if end_pawn is not None:
-                    print("A pawn cannot move forward onto an occupied square")
+                    
+                    self.simulation_message = "A pawn cannot move forward onto an occupied square"
                     return False
 
                 # A two-square advance is only valid if the intermediate square is empty.
                 if abs(mov[1]) == 2:
                     middle_row = start_row + direction
                     if self.simulation_board[middle_row][start_col] is not None:
-                        print("A pawn cannot jump over another piece")
+                        self.simulation_message = "A pawn cannot jump over another piece"
                         return False
 
             # Diagonal pawn moves are captures, including en passant on an empty destination square.
@@ -247,30 +226,27 @@ class Player:
                     candidate = self.simulation_board[start_row][end_col]
                     # En passant is only allowed against the pawn that just advanced two squares.
                     if candidate is None:
-                        print("En passant not allowed")
+                        self.simulation_message = "There is no pawn to capture with en passant"
                         return False
-                    if (
-                        candidate.get_type() != PawnType.PION
-                        or candidate.get_color() == self.color
-                    ):
-                        print("En passant not allowed")
+                    if (candidate.get_type() != PawnType.PION or candidate.get_color() == self.color):
+                        self.simulation_message = "You can't capture this pawn with en passant"
                         return False
 
                     is_en_passant = True
                     en_passant_pawn = candidate
                 elif end_pawn.color == self.color:
-                    print("You cannot take your own piece")
+                    self.simulation_message = "You cannot take your own piece"
                     return False
             else:
-                print("Move not allowed for this pawn")
+                self.simulation_message =  "This move is not allowed for this pawn"
                 return False
 
         # Check for piece at the final destination
         if end_pawn is not None and end_pawn.color == self.color:
-            # print("You cannot take your own piece")
+            self.simulation_message = "You cannot take your own piece"
             return False
 
-        # Detect if the move is ROCK
+        # Detect if the player castles
         is_rock = False
         is_big_rock = False
 
@@ -282,9 +258,10 @@ class Player:
             is_rock = True
             if end_col - start_col == -2:
                 is_big_rock = True
-                print("Long castle detected")
+                #print("Long castle detected")
             else:
-                print("Short castle detected")
+                pass
+                #print("Short castle detected")
 
         # Check if rock is valid
         if is_rock:
@@ -298,41 +275,36 @@ class Player:
                 or tower.get_color() != self.color
                 or tower.get_has_moved()
             ):
-                print("Castle not allowed because the tower is not valid")
+                self.simulation_message = "Castle not allowed because the tower is not valid"
                 return False
 
-            # Check if piece on the way for ROCK (Tower and King)
+            # Check if piece on the way befoe castling (between Tower and King)
             direction = -1 if is_big_rock else 1
 
             for col in range(start_col + direction, tower_col, direction):
                 if self.simulation_board[start_row][col] is not None:
-                    print(
-                        "Castle not allowed because there is a piece between the king and the tower"
-                    )
+                    self.simulation_message = "Castle not allowed because there is a piece between the king and the rook"
                     return False
             king_path_to_rock = game.King_castle_moves(
                 self.simulation_board, self.color, direction
             )
             for castle_square in king_path_to_rock:
                 if castle_square in self.king_attacked_moves:
-                    print(
-                        "Castle not allowed because the king would be in check on the way"
-                    )
+                    self.simulation_message = "Castle not allowed because the squares between the rook and the king are attacked "
                     return False
 
-        # print("Valid chess move")
         # Take opponent piece if there is one
         if is_en_passant:
-            print("En passant")
             # Remove the adjacent pawn captured via en passant.
             if en_passant_pawn is None:
+                self.simulation_message = "There is no en passant"
                 return False
             self.take(en_passant_pawn)
         elif not is_rock and end_pawn is not None and end_pawn.color != self.color:
-            # print("You take an opponent piece")
+            # You take an opponent piece
             self.take(end_pawn)
 
-        # Move the tower for ROCK
+        # Move the rook for the castle
         if is_rock:
             tower_col = 0 if is_big_rock else 7
             new_tower_col = start_col + (-1 if is_big_rock else 1)
@@ -383,12 +355,6 @@ class Player:
             for i in range(len(row)):
                 if row[i] == taken_piece:
                     row[i] = None
-
-    def set_pinned_pieces_to_true(self, board, color):
-        for row in board:
-            for piece in row:
-                if piece is not None and piece.get_color() == color:
-                    piece.set_is_pinned(True)
 
     def get_all_legal_moves(self, board, color):
         legal_moves = []
