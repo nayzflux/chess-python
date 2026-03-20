@@ -1,12 +1,10 @@
 import hashlib
 
-from typing_extensions import Dict
-
 from pawn import Pawn
 from player import Player
 
 # Historique des hash des états de jeu
-history: Dict[str, int] = {}
+history: dict[str, int] = {}
 
 
 # Créer un hash depuis un string
